@@ -9,7 +9,9 @@ import java.nio.file.Paths;
 public final class AppDirs {
     private AppDirs() {}
 
-    public static final String APP_NAME = "KFUPM Sorter Desktop";
+    public static final String APP_NAME = "Blackboard Sorter";
+    /** What the app was called up to version 1.2.0. */
+    static final String OLD_APP_NAME = "KFUPM Sorter Desktop";
 
     public enum OS { WINDOWS, MAC, OTHER }
 
@@ -29,14 +31,23 @@ public final class AppDirs {
             p = Paths.get(override);
         } else if (OS_TYPE == OS.WINDOWS) {
             String appData = System.getenv("APPDATA");
-            p = (appData != null ? Paths.get(appData) : home().resolve("AppData").resolve("Roaming")).resolve(APP_NAME);
+            p = settingsFolder(appData != null ? Paths.get(appData) : home().resolve("AppData").resolve("Roaming"), APP_NAME, OLD_APP_NAME);
         } else if (OS_TYPE == OS.MAC) {
-            p = home().resolve("Library").resolve("Application Support").resolve(APP_NAME);
+            p = settingsFolder(home().resolve("Library").resolve("Application Support"), APP_NAME, OLD_APP_NAME);
         } else {
-            p = home().resolve(".config").resolve("kfupm-sorter-desktop");
+            p = settingsFolder(home().resolve(".config"), "blackboard-sorter", "kfupm-sorter-desktop");
         }
         try { Files.createDirectories(p); } catch (IOException ignored) { }
         return p;
+    }
+
+    /**
+     * People who used the app under its old name keep their existing settings folder, so nothing
+     * is lost, and an old copy that is still running shares the same locks. Everyone else gets the new name.
+     */
+    static Path settingsFolder(Path base, String name, String oldName) {
+        Path now = base.resolve(name), old = base.resolve(oldName);
+        return !Files.exists(now) && Files.isDirectory(old) ? old : now;
     }
 
     public static Path defaultWatchFolder() { return home().resolve("Downloads"); }

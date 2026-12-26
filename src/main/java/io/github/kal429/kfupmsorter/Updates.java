@@ -94,7 +94,7 @@ public final class Updates {
 
     private static HttpRequest.Builder request(String url) {
         return HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(10))
-                .header("User-Agent", "KFUPM-Sorter/" + Main.VERSION);
+                .header("User-Agent", "Blackboard-Sorter/" + Main.VERSION);
     }
 
     /** The GitHub API: exact, with the installer links. */
@@ -172,10 +172,10 @@ public final class Updates {
     static String assetName() { return assetName(AppDirs.OS_TYPE, System.getProperty("os.arch", "")); }
 
     static String assetName(AppDirs.OS os, String arch) {
-        if (os == AppDirs.OS.WINDOWS) return "KFUPM-Sorter-Windows-Setup.exe";
+        if (os == AppDirs.OS.WINDOWS) return "Blackboard-Sorter-Windows-Setup.exe";
         if (os == AppDirs.OS.MAC) {
             String a = arch.toLowerCase(Locale.ROOT);
-            return a.contains("aarch64") || a.contains("arm") ? "KFUPM-Sorter-macOS-AppleSilicon.dmg" : "KFUPM-Sorter-macOS-Intel.dmg";
+            return a.contains("aarch64") || a.contains("arm") ? "Blackboard-Sorter-macOS-AppleSilicon.dmg" : "Blackboard-Sorter-macOS-Intel.dmg";
         }
         return null;
     }

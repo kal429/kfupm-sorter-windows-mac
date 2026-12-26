@@ -1,8 +1,8 @@
-# Builds the KFUPM Sorter (Windows and Mac edition) installer on this PC. Nothing is uploaded.
+# Builds the Blackboard Sorter (Windows and Mac edition) installer on this PC. Nothing is uploaded.
 #   1. uses a JDK 21+ if one is installed, otherwise downloads Eclipse Temurin 21 (adoptium.net) once
 #   2. compiles the app and runs the self-test
-#   3. jpackage makes "KFUPM Sorter Desktop.exe" with Java built in
-#   4. Inno Setup wraps it into build\installer\KFUPM-Sorter-Windows-Setup.exe
+#   3. jpackage makes "Blackboard Sorter.exe" with Java built in
+#   4. Inno Setup wraps it into build\installer\Blackboard-Sorter-Windows-Setup.exe
 # Started by "Build Windows installer.bat". Writes build\build-log.txt.
 
 $ErrorActionPreference = 'Continue'   # native tools report through exit codes
@@ -73,22 +73,22 @@ try {
     Remove-Item -Recurse -Force $tdata -ErrorAction SilentlyContinue
     if ($testExit) { Fail "self-test: $testExit check(s) failed" }
 
-    & "$bin\jar.exe" --create --file build\jar\kfupm-sorter-desktop.jar --main-class io.github.kal429.kfupmsorter.Main -C build\classes .
+    & "$bin\jar.exe" --create --file build\jar\blackboard-sorter.jar --main-class io.github.kal429.kfupmsorter.Main -C build\classes .
     if ($LASTEXITCODE) { Fail 'jar' }
 
     # ---------------------------------------------------------------- jpackage
-    Step 'Packaging KFUPM Sorter Desktop.exe with Java built in'
+    Step 'Packaging Blackboard Sorter.exe with Java built in'
     # Java 21 keeps the elliptic-curve crypto (HTTPS to GitHub and the bulletin) in its own module
     $mods = 'java.base,java.desktop,java.net.http'
     if ((& "$bin\java.exe" --list-modules) -match '^jdk\.crypto\.ec@') { $mods += ',jdk.crypto.ec' }
-    & "$bin\jpackage.exe" --type app-image --name 'KFUPM Sorter Desktop' --input build\jar --main-jar kfupm-sorter-desktop.jar `
-        --app-version $version --vendor 'KFUPM Sorter (student project)' --icon packaging\app.ico `
+    & "$bin\jpackage.exe" --type app-image --name 'Blackboard Sorter' --input build\jar --main-jar blackboard-sorter.jar `
+        --app-version $version --vendor 'Blackboard Sorter (student project)' --icon packaging\app.ico `
         --description 'Keeps your Downloads folder sorted by KFUPM course' `
         --add-modules $mods `
         --jlink-options '--strip-debug --no-header-files --no-man-pages --compress=zip-6' `
         --dest build\image
     if ($LASTEXITCODE) { Fail 'jpackage' }
-    $exe = 'build\image\KFUPM Sorter Desktop\KFUPM Sorter Desktop.exe'
+    $exe = 'build\image\Blackboard Sorter\Blackboard Sorter.exe'
     $p = Start-Process -FilePath $exe -ArgumentList '--preview' -Wait -PassThru -WindowStyle Hidden
     Write-Host "Quick check of the packaged app: exit code $($p.ExitCode)"
     if ($p.ExitCode -ne 0) { Fail 'the packaged app did not start' }
@@ -103,7 +103,7 @@ try {
     & $iscc /Qp packaging\windows.iss
     if ($LASTEXITCODE) { Fail 'Inno Setup' }
 
-    $out = Resolve-Path 'build\installer\KFUPM-Sorter-Windows-Setup.exe'
+    $out = Resolve-Path 'build\installer\Blackboard-Sorter-Windows-Setup.exe'
     Step "Done: $out"
     Stop-Transcript | Out-Null
     Start-Process explorer.exe -ArgumentList "/select,`"$out`""

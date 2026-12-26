@@ -25,27 +25,38 @@ jobs:
           path: out
           merge-multiple: true
 
+      # versions up to 1.2.0 look for the installer under the app's old name
+      - name: Add copies with the old file names
+        run: |
+          for f in out/Blackboard-Sorter-*; do cp "$f" "out/KFUPM-Sorter-${f#out/Blackboard-Sorter-}"; done
+          ls -la out
+
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: KFUPM Sorter for Windows and Mac ${{ github.ref_name }}
+          name: Blackboard Sorter for Windows and Mac ${{ github.ref_name }}
           files: |
+            out/Blackboard-Sorter-Windows-Setup.exe
+            out/Blackboard-Sorter-macOS-AppleSilicon.dmg
+            out/Blackboard-Sorter-macOS-Intel.dmg
             out/KFUPM-Sorter-Windows-Setup.exe
             out/KFUPM-Sorter-macOS-AppleSilicon.dmg
             out/KFUPM-Sorter-macOS-Intel.dmg
           body: |
+            **KFUPM Sorter is now called Blackboard Sorter.** Your courses, filters and settings are kept. On a Mac, delete the old *KFUPM Sorter Desktop* from Applications and open the new app once. The files named `KFUPM-Sorter-...` are the same installers, for the update button in older versions.
+
             ## Download
 
-            - **Mac with Apple silicon (M1 or newer):** `KFUPM-Sorter-macOS-AppleSilicon.dmg`
-            - **Mac with Intel:** `KFUPM-Sorter-macOS-Intel.dmg`
-            - **Windows 10 / 11:** `KFUPM-Sorter-Windows-Setup.exe`
+            - **Mac with Apple silicon (M1 or newer):** `Blackboard-Sorter-macOS-AppleSilicon.dmg`
+            - **Mac with Intel:** `Blackboard-Sorter-macOS-Intel.dmg`
+            - **Windows 10 / 11:** `Blackboard-Sorter-Windows-Setup.exe`
 
             > [!IMPORTANT]
-            > **Mac: one command after installing, or the app will not open.** Drag *KFUPM Sorter Desktop* into Applications, open **Terminal**, paste this line and press Return:
+            > **Mac: one command after installing, or the app will not open.** Drag *Blackboard Sorter* into Applications, open **Terminal**, paste this line and press Return:
             >
             > ```
-            > xattr -cr "/Applications/KFUPM Sorter Desktop.app"
+            > xattr -cr "/Applications/Blackboard Sorter.app"
             > ```
             >
             > Then open the app as usual. (The app is free and not notarized by Apple, so macOS blocks it until this mark is removed.)
@@ -55,4 +66,4 @@ jobs:
             Java is included inside the app, so there is nothing else to install.
 
             ---
-            **Mac:** افتح ملف .dmg المناسب لجهازك واسحب التطبيق إلى مجلد التطبيقات، ثم افتح Terminal ونفّذ الأمر المذكور أعلاه مرة واحدة قبل فتحه. **Windows:** شغّل KFUPM-Sorter-Windows-Setup.exe.
+            **Mac:** افتح ملف .dmg المناسب لجهازك واسحب التطبيق إلى مجلد التطبيقات، ثم افتح Terminal ونفّذ الأمر المذكور أعلاه مرة واحدة قبل فتحه. **Windows:** شغّل Blackboard-Sorter-Windows-Setup.exe.

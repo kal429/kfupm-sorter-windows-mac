@@ -159,7 +159,7 @@ public final class MainWindow extends JFrame {
     private final Set<String> savedNameFolders = new HashSet<>();
 
     public MainWindow() {
-        super("KFUPM Sorter");
+        super("Blackboard Sorter");
         lang = prefs.language;
         loadSettings();
 
@@ -289,10 +289,10 @@ public final class MainWindow extends JFrame {
         footer.setText(key.isEmpty() ? " " : Strings.fmt(t(key), args));
     }
 
-    private void info(String text) { JOptionPane.showMessageDialog(this, text, "KFUPM Sorter", JOptionPane.INFORMATION_MESSAGE); }
-    private void warn(String text) { JOptionPane.showMessageDialog(this, text, "KFUPM Sorter", JOptionPane.WARNING_MESSAGE); }
+    private void info(String text) { JOptionPane.showMessageDialog(this, text, "Blackboard Sorter", JOptionPane.INFORMATION_MESSAGE); }
+    private void warn(String text) { JOptionPane.showMessageDialog(this, text, "Blackboard Sorter", JOptionPane.WARNING_MESSAGE); }
     private boolean ask(String text) {
-        return JOptionPane.showConfirmDialog(this, text, "KFUPM Sorter", JOptionPane.YES_NO_OPTION,
+        return JOptionPane.showConfirmDialog(this, text, "Blackboard Sorter", JOptionPane.YES_NO_OPTION,
                 JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION;
     }
 
@@ -312,7 +312,7 @@ public final class MainWindow extends JFrame {
         JPanel titles = new JPanel();
         titles.setOpaque(false);
         titles.setLayout(new BoxLayout(titles, BoxLayout.Y_AXIS));
-        JLabel title = new JLabel("KFUPM Sorter");
+        JLabel title = new JLabel("Blackboard Sorter");
         title.setFont(Theme.size(Theme.base().getSize2D() + 9f, Font.BOLD));
         title.setForeground(Color.WHITE);
         JLabel sub = new JLabel();
@@ -1023,7 +1023,7 @@ public final class MainWindow extends JFrame {
         col.setLayout(new BoxLayout(col, BoxLayout.Y_AXIS));
         Consumer<JComponent> add = c -> { c.setAlignmentX(Component.LEFT_ALIGNMENT); col.add(c); };
 
-        JLabel title = new JLabel("KFUPM Sorter");
+        JLabel title = new JLabel("Blackboard Sorter");
         title.setFont(Theme.size(Theme.base().getSize2D() + 9f, Font.BOLD));
         title.setForeground(Theme.GREEN);
         add.accept(title);

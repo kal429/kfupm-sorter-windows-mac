@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Builds KFUPM Sorter Desktop with nothing but a JDK (21 or newer).
+# Builds Blackboard Sorter with nothing but a JDK (21 or newer).
 #
-#   ./build.sh          compile, run the self-test, make build/kfupm-sorter-desktop.jar
+#   ./build.sh          compile, run the self-test, make build/blackboard-sorter.jar
 #   ./build.sh run      ... and open the window
 #   ./build.sh package  ... and make a native app with Java bundled (jpackage):
 #                       macOS  -> build/installer/*.dmg
-#                       Windows (Git Bash) -> build/image/KFUPM Sorter Desktop/ (then run Inno Setup on packaging/windows.iss)
-#                       Linux  -> build/image/KFUPM Sorter Desktop/
+#                       Windows (Git Bash) -> build/image/Blackboard Sorter/ (then run Inno Setup on packaging/windows.iss)
+#                       Linux  -> build/image/Blackboard Sorter/
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION=1.2.0
-NAME="KFUPM Sorter Desktop"
+VERSION=1.3.0
+NAME="Blackboard Sorter"
 MODULES=java.base,java.desktop,java.net.http
 # Java 21 keeps the elliptic-curve crypto (needed for HTTPS to GitHub and the bulletin) in its own module
 if java --list-modules 2>/dev/null | grep -q '^jdk.crypto.ec@'; then MODULES="$MODULES,jdk.crypto.ec"; fi
@@ -32,20 +32,20 @@ java -Djava.awt.headless=true -Dkfupmsorter.data="$TESTDATA" -cp "build/classes$
 rm -rf "$TESTDATA"
 
 echo "== jar"
-jar --create --file build/jar/kfupm-sorter-desktop.jar --main-class io.github.kal429.kfupmsorter.Main -C build/classes .
+jar --create --file build/jar/blackboard-sorter.jar --main-class io.github.kal429.kfupmsorter.Main -C build/classes .
 
 case "${1:-}" in
   run)
-    java -jar build/jar/kfupm-sorter-desktop.jar
+    java -jar build/jar/blackboard-sorter.jar
     ;;
   package)
-    COMMON=(--name "$NAME" --input build/jar --main-jar kfupm-sorter-desktop.jar --app-version "$VERSION"
-            --vendor "KFUPM Sorter (student project)" --description "Keeps your Downloads folder sorted by KFUPM course"
+    COMMON=(--name "$NAME" --input build/jar --main-jar blackboard-sorter.jar --app-version "$VERSION"
+            --vendor "Blackboard Sorter (student project)" --description "Keeps your Downloads folder sorted by KFUPM course"
             --add-modules "$MODULES" --jlink-options "--strip-debug --no-header-files --no-man-pages --compress=zip-6")
     case "$(uname -s)" in
       Darwin)
         jpackage "${COMMON[@]}" --type dmg --icon packaging/app.icns \
-                 --mac-package-identifier io.github.kal429.kfupmsorter --mac-package-name "KFUPM Sorter" \
+                 --mac-package-identifier io.github.kal429.kfupmsorter --mac-package-name "Blackboard Sorter" \
                  --dest build/installer
         ;;
       MINGW*|MSYS*|CYGWIN*)

@@ -195,15 +195,15 @@ public final class SelfTest {
         check("version compare", Updates.compare("v1.10.0", "1.9.3") > 0 && Updates.compare("1.1.1", "v1.1.1") == 0
                 && Updates.compare("1.1", "1.1.1") < 0 && Updates.compare("2.0.0", "1.99.99") > 0);
         check("tag clean-up", Updates.clean("v1.2.0").equals("1.2.0") && Updates.clean("nightly").isEmpty());
-        check("installer per computer", "KFUPM-Sorter-Windows-Setup.exe".equals(Updates.assetName(AppDirs.OS.WINDOWS, "amd64"))
-                && "KFUPM-Sorter-macOS-AppleSilicon.dmg".equals(Updates.assetName(AppDirs.OS.MAC, "aarch64"))
-                && "KFUPM-Sorter-macOS-Intel.dmg".equals(Updates.assetName(AppDirs.OS.MAC, "x86_64"))
+        check("installer per computer", "Blackboard-Sorter-Windows-Setup.exe".equals(Updates.assetName(AppDirs.OS.WINDOWS, "amd64"))
+                && "Blackboard-Sorter-macOS-AppleSilicon.dmg".equals(Updates.assetName(AppDirs.OS.MAC, "aarch64"))
+                && "Blackboard-Sorter-macOS-Intel.dmg".equals(Updates.assetName(AppDirs.OS.MAC, "x86_64"))
                 && Updates.assetName(AppDirs.OS.OTHER, "amd64") == null);
         String rel = "{\"tag_name\":\"v9.0.0\",\"draft\":false,\"prerelease\":false,"
                 + "\"html_url\":\"https://github.com/kal429/kfupm-sorter-windows-mac/releases/tag/v9.0.0\","
-                + "\"assets\":[{\"name\":\"KFUPM-Sorter-macOS-Intel.dmg\",\"browser_download_url\":\"https://github.com/x/intel.dmg\"},"
-                + "{\"name\":\"KFUPM-Sorter-Windows-Setup.exe\",\"browser_download_url\":\"https://github.com/x/setup.exe\"}]}";
-        Updates.Info newer = Updates.parse(rel, "1.1.1", "KFUPM-Sorter-Windows-Setup.exe");
+                + "\"assets\":[{\"name\":\"Blackboard-Sorter-macOS-Intel.dmg\",\"browser_download_url\":\"https://github.com/x/intel.dmg\"},"
+                + "{\"name\":\"Blackboard-Sorter-Windows-Setup.exe\",\"browser_download_url\":\"https://github.com/x/setup.exe\"}]}";
+        Updates.Info newer = Updates.parse(rel, "1.1.1", "Blackboard-Sorter-Windows-Setup.exe");
         check("newer release found", newer != null && newer.version.equals("9.0.0") && newer.fileUrl.equals("https://github.com/x/setup.exe")
                 && newer.pageUrl.endsWith("/v9.0.0"));
         check("same version is not offered", Updates.parse(rel, "9.0.0", null) == null && Updates.parse(rel, "10.0", null) == null);
@@ -211,7 +211,7 @@ public final class SelfTest {
         check("drafts and pre-releases are ignored", Updates.parse(rel.replace("\"prerelease\":false", "\"prerelease\":true"), "1.0.0", null) == null
                 && Updates.parse(rel.replace("\"draft\":false", "\"draft\":true"), "1.0.0", null) == null);
         check("only github.com links", Updates.parse(rel.replace("https://github.com/x/setup.exe", "https://evil.example/setup.exe"),
-                "1.0.0", "KFUPM-Sorter-Windows-Setup.exe").fileUrl.startsWith("https://github.com/kal429/"));
+                "1.0.0", "Blackboard-Sorter-Windows-Setup.exe").fileUrl.startsWith("https://github.com/kal429/"));
         Updates.State st = new Updates.State();
         long now = System.currentTimeMillis();
         st.lastCheck = now - 3_600_000L;
@@ -234,7 +234,7 @@ public final class SelfTest {
         Updates.Info got = Updates.check();
         Updates.State saved = Updates.State.load();
         check("check() over the network", got != null && got.version.equals("9.0.0") && saved.latest.equals("9.0.0")
-                && saved.lastCheck > 0 && agent[0].startsWith("KFUPM-Sorter/"));
+                && saved.lastCheck > 0 && agent[0].startsWith("Blackboard-Sorter/"));
         answer[0] = rel.replace("v9.0.0", "v" + Main.VERSION);
         check("check() says up to date", Updates.check() == null && Updates.State.load().latest.isEmpty());
         // the API refuses (60 questions an hour per address): the public release page still answers
@@ -254,8 +254,8 @@ public final class SelfTest {
         check("remembers the last answer", mem != null && mem.version.equals("9.1.0") && mem.pageUrl.equals(viaPage.pageUrl)
                 && mem.fileUrl.equals(viaPage.fileUrl) && !Updates.dueForWindow());
         check("installer link from the tag", Updates.fromTagUrl("https://github.com/kal429/kfupm-sorter-windows-mac/releases/tag/v3.0.0",
-                "1.0.0", "KFUPM-Sorter-Windows-Setup.exe").fileUrl
-                .equals("https://github.com/kal429/kfupm-sorter-windows-mac/releases/download/v3.0.0/KFUPM-Sorter-Windows-Setup.exe")
+                "1.0.0", "Blackboard-Sorter-Windows-Setup.exe").fileUrl
+                .equals("https://github.com/kal429/kfupm-sorter-windows-mac/releases/download/v3.0.0/Blackboard-Sorter-Windows-Setup.exe")
                 && Updates.fromTagUrl("https://evil.example/releases/tag/v3.0.0", "1.0.0", null) == null
                 && Updates.fromTagUrl("https://github.com/kal429/kfupm-sorter-windows-mac/releases/tag/v1.0.0", "1.0.0", null) == null);
         srv.stop(0);
@@ -267,6 +267,20 @@ public final class SelfTest {
         System.clearProperty("kfupmsorter.updateUrl");
         System.clearProperty("kfupmsorter.releasePage");
         check("update setting defaults to on", new Prefs().checkUpdates);
+
+        // ---- the app's old name (KFUPM Sorter Desktop, up to 1.2.0)
+        Path ren = Files.createTempDirectory("rename");
+        check("new users get the new settings folder", AppDirs.settingsFolder(ren, "New", "Old").equals(ren.resolve("New")));
+        Files.createDirectory(ren.resolve("Old"));
+        check("old settings folder is kept", AppDirs.settingsFolder(ren, "New", "Old").equals(ren.resolve("Old")));
+        Files.createDirectory(ren.resolve("New"));
+        check("new settings folder wins", AppDirs.settingsFolder(ren, "New", "Old").equals(ren.resolve("New")));
+        Path entry = ren.resolve("entry");
+        check("no sign-in entry", !Autostart.startsOldApp(entry));
+        Files.writeString(entry, "<string>/Applications/KFUPM Sorter Desktop.app/Contents/MacOS/KFUPM Sorter Desktop</string>");
+        check("sign-in entry of the old app", Autostart.startsOldApp(entry));
+        Files.writeString(entry, "<string>/Applications/Blackboard Sorter.app/Contents/MacOS/Blackboard Sorter</string>");
+        check("sign-in entry of this app", !Autostart.startsOldApp(entry));
 
         // ---- autostart file contents (written into a temp home)
         System.out.println();

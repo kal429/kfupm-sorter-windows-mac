@@ -88,13 +88,13 @@ public final class Strings {
         m.put("lbl.unmatched", "Files that match no course");
         m.put("lbl.watch", "Folder to keep sorted");
         m.put("log.empty", "No files moved yet.");
-        m.put("mac.access", "macOS may ask to let KFUPM Sorter use your Downloads folder. Choose Allow.");
+        m.put("mac.access", "macOS may ask to let Blackboard Sorter use your Downloads folder. Choose Allow.");
         m.put("preview.head", "Preview  -  nothing was moved:");
         m.put("privacy.1", "Everything runs on your computer. No file or file name is ever sent anywhere.");
         m.put("privacy.2", "The internet is used only to update the catalog and to check GitHub for a new version.");
         m.put("about.updates", "Updates");
         m.put("about.support", "Support the project");
-        m.put("support.text", "KFUPM Sorter is free. If it saves you time, you can support it with STC Bank (STC Pay) on this number:");
+        m.put("support.text", "Blackboard Sorter is free. If it saves you time, you can support it with STC Bank (STC Pay) on this number:");
         m.put("support.scan", "or scan with the STC Bank app");
         m.put("btn.copyNumber", "Copy number");
         m.put("foot.copied", "Number copied.");
@@ -103,7 +103,7 @@ public final class Strings {
         m.put("btn.checkNow", "Check now");
         m.put("btn.getUpdate", "Update");
         m.put("btn.later", "Later");
-        m.put("ver.banner", "A new version of KFUPM Sorter is available: {0} (you have {1}).");
+        m.put("ver.banner", "A new version of Blackboard Sorter is available: {0} (you have {1}).");
         m.put("ver.checking", "Checking...");
         m.put("ver.latest", "You have the latest version.");
         m.put("ver.available", "Version {0} is available.");
@@ -112,9 +112,9 @@ public final class Strings {
         m.put("ver.winNote", "Downloading version {0}. Run the installer when it finishes; your courses and filters are kept.");
         m.put("ver.macNote", "Version {0}: drag the new app into Applications, then run the Terminal command on that page once more.");
         m.put("tray.update", "Download version {0}");
-        m.put("tray.updTitle", "KFUPM Sorter");
-        m.put("tray.updMsg", "Version {0} is available. Click to open KFUPM Sorter and update.");
-        m.put("ps.both", "The Windows PowerShell edition of KFUPM Sorter is also sorting this folder. Turn one of them off.");
+        m.put("tray.updTitle", "Blackboard Sorter");
+        m.put("tray.updMsg", "Version {0} is available. Click to open Blackboard Sorter and update.");
+        m.put("ps.both", "KFUPM Sorter (the Windows PowerShell edition) is also sorting this folder. Turn one of them off.");
         m.put("safe.1", "Never deletes anything. It only moves files.");
         m.put("safe.2", "Never overwrites. A duplicate becomes \"name (1)\".");
         m.put("safe.3", "Unfinished downloads (.crdownload, .part) are skipped.");
@@ -128,7 +128,7 @@ public final class Strings {
         m.put("tab.custom", "Custom Filters");
         m.put("tab.sort", "Sorting");
         m.put("tab.status", "Status");
-        m.put("tray.open", "Open KFUPM Sorter");
+        m.put("tray.open", "Open Blackboard Sorter");
         m.put("tray.quit", "Stop until next sign-in");
         m.put("tray.sort", "Sort now");
         m.put("type.3D Printing", "3D Printing");
@@ -249,7 +249,7 @@ public final class Strings {
         m.put("lbl.unmatched", "الملفات التي لا تطابق أي مقرر");
         m.put("lbl.watch", "المجلد المراد ترتيبه");
         m.put("log.empty", "لم يُنقل أي ملف بعد");
-        m.put("mac.access", "قد يطلب macOS السماح لـ KFUPM Sorter باستخدام مجلد التنزيلات، فاختر السماح.");
+        m.put("mac.access", "قد يطلب macOS السماح لـ Blackboard Sorter باستخدام مجلد التنزيلات، فاختر السماح.");
         m.put("preview.head", "معاينة  -  لم يُنقل أي ملف:");
         m.put("privacy.1", "يعمل البرنامج بالكامل على جهازك، ولا يرسل أي ملف أو اسم ملف إلى أي جهة.");
         m.put("privacy.2", "يُستخدم الإنترنت فقط لتحديث الدليل وللتحقق من وجود إصدار جديد على GitHub.");
@@ -264,7 +264,7 @@ public final class Strings {
         m.put("btn.checkNow", "تحقّق الآن");
         m.put("btn.getUpdate", "تحديث");
         m.put("btn.later", "لاحقًا");
-        m.put("ver.banner", "يتوفر الإصدار {0} من KFUPM Sorter، والإصدار المثبت لديك {1}.");
+        m.put("ver.banner", "يتوفر الإصدار {0} من Blackboard Sorter، والإصدار المثبت لديك {1}.");
         m.put("ver.checking", "جارٍ التحقق...");
         m.put("ver.latest", "لديك أحدث إصدار.");
         m.put("ver.available", "الإصدار {0} متوفر.");
@@ -273,9 +273,9 @@ public final class Strings {
         m.put("ver.winNote", "يجري تنزيل الإصدار {0}. شغّل ملف التثبيت عند اكتماله، وستبقى مقرراتك وفلاترك كما هي.");
         m.put("ver.macNote", "الإصدار {0}: اسحب التطبيق الجديد إلى مجلد التطبيقات، ثم نفّذ أمر Terminal المذكور في تلك الصفحة مرة أخرى.");
         m.put("tray.update", "تنزيل الإصدار {0}");
-        m.put("tray.updTitle", "KFUPM Sorter");
-        m.put("tray.updMsg", "الإصدار {0} متوفر. انقر لفتح KFUPM Sorter وتحديثه.");
-        m.put("ps.both", "نسخة PowerShell من KFUPM Sorter ترتّب هذا المجلد أيضًا، فأوقف إحداهما.");
+        m.put("tray.updTitle", "Blackboard Sorter");
+        m.put("tray.updMsg", "الإصدار {0} متوفر. انقر لفتح Blackboard Sorter وتحديثه.");
+        m.put("ps.both", "تطبيق KFUPM Sorter (نسخة PowerShell) يرتّب هذا المجلد أيضًا، فأوقف أحدهما.");
         m.put("safe.1", "لا يحذف أي ملف إطلاقًا، وإنما ينقل فقط.");
         m.put("safe.2", "لا يستبدل ملفًا موجودًا، بل يضيف (1) إلى الاسم المكرر.");
         m.put("safe.3", "يتجاهل التنزيلات غير المكتملة (.crdownload و .part).");
@@ -289,7 +289,7 @@ public final class Strings {
         m.put("tab.custom", "فلاتر مخصصة");
         m.put("tab.sort", "الفرز");
         m.put("tab.status", "الحالة");
-        m.put("tray.open", "افتح KFUPM Sorter");
+        m.put("tray.open", "افتح Blackboard Sorter");
         m.put("tray.quit", "أوقفه حتى تسجيل الدخول القادم");
         m.put("tray.sort", "رتّب الآن");
         m.put("type.3D Printing", "طباعة ثلاثية الأبعاد");

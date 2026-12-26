@@ -135,7 +135,7 @@ public final class Catalog {
             try {
                 HttpRequest req = HttpRequest.newBuilder(URI.create(
                         "https://bulletin.kfupm.edu.sa/course-details?subject_code=" + code + "&level=Undergraduate"))
-                        .timeout(Duration.ofSeconds(25)).header("User-Agent", "KFUPM-Sorter").GET().build();
+                        .timeout(Duration.ofSeconds(25)).header("User-Agent", "Blackboard-Sorter").GET().build();
                 HttpResponse<String> resp = http.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
                 List<Course> got = parse(resp.body(), code);
                 all.addAll(got);

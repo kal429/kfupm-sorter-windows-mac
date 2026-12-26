@@ -6,7 +6,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 /**
- * KFUPM Sorter Desktop - keeps your Downloads folder sorted by KFUPM course.
+ * Blackboard Sorter - keeps your Downloads folder sorted by KFUPM course.
  *
  *   (no arguments)   open the window
  *   --background     sort every minute until automatic sorting is turned off
@@ -15,13 +15,14 @@ import javax.swing.UIManager;
  *   --check-update   ask GitHub for a newer version and print the answer
  */
 public final class Main {
-    public static final String VERSION = "1.2.0";
+    public static final String VERSION = "1.3.0";
 
     public static void main(String[] args) {
         String mode = args.length > 0 ? args[0] : "";
         switch (mode) {
             case "--background":
                 System.setProperty("apple.awt.UIElement", "true");   // macOS: no Dock icon for the background sorter
+                Autostart.replaceOldEntry();
                 Background.run();
                 return;
             case "--sort-once":
@@ -44,12 +45,13 @@ public final class Main {
                 }
                 return;
             default:
+                Autostart.replaceOldEntry();
                 openWindow();
         }
     }
 
     private static void openWindow() {
-        System.setProperty("apple.awt.application.name", "KFUPM Sorter");
+        System.setProperty("apple.awt.application.name", "Blackboard Sorter");
         System.setProperty("apple.laf.useScreenMenuBar", "true");
         try {
             if (AppDirs.OS_TYPE == AppDirs.OS.OTHER) UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());

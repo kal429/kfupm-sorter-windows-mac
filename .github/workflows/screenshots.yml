@@ -50,7 +50,7 @@ jobs:
         shell: pwsh
         run: |
           # a believable settings folder, since the Status tab shows where settings are stored
-          $data = 'C:\Users\Student\AppData\Roaming\KFUPM Sorter'
+          $data = 'C:\Users\Student\AppData\Roaming\Blackboard Sorter'
           foreach ($lang in 'en', 'ar') {
             if (Test-Path $data) { Remove-Item -Recurse -Force $data }
             New-Item -ItemType Directory -Force $data | Out-Null

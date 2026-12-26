@@ -128,7 +128,7 @@ public final class Background {
             menu.add(sort);
             menu.addSeparator();
             menu.add(stop);
-            TrayIcon icon = new TrayIcon(img, "KFUPM Sorter", menu);
+            TrayIcon icon = new TrayIcon(img, "Blackboard Sorter", menu);
             icon.setImageAutoSize(true);
             icon.addActionListener(e -> openWindow());   // also a click on the "new version" notification
             SystemTray.getSystemTray().add(icon);

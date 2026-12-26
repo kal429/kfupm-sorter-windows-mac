@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KFUPM Sorter</title>
+<title>Blackboard Sorter</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Keeps your Downloads folder sorted by KFUPM course, automatically. Free for Windows and Mac, in English and Arabic.">
-<meta property="og:title" content="KFUPM Sorter">
+<meta property="og:title" content="Blackboard Sorter">
 <meta property="og:description" content="Keeps your Downloads folder sorted by KFUPM course, automatically. Free for Windows and Mac.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kfupm-sorter-windows-mac.vercel.app/">
 <meta property="og:image" content="https://kfupm-sorter-windows-mac.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KFUPM Sorter: sorts your Downloads by KFUPM course">
+<meta property="og:image:alt" content="Blackboard Sorter: sorts your Downloads by KFUPM course">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kfupm-sorter-windows-mac.vercel.app/og-image.png">
 <link rel="canonical" href="https://kfupm-sorter-windows-mac.vercel.app/">
@@ -211,7 +211,7 @@ footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img src="icon.png" alt="" width="36" height="36"><span>KFUPM Sorter</span></a>
+    <a class="brand" href="#"><img src="icon.png" alt="" width="36" height="36"><span>Blackboard Sorter</span></a>
     <button class="lang" id="lang" type="button">English</button>
   </div>
 </header>
@@ -225,11 +225,11 @@ footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify
 
       <p class="mobile-note" id="mobileNote" hidden data-i18n="mobile">هذا البرنامج مخصص للحاسوب. افتح هذه الصفحة من جهاز يعمل بنظام Windows أو Mac لتنزيله.</p>
 
-      <a class="dl" id="dl" href="https://github.com/kal429/kfupm-sorter-windows-mac/releases/latest/download/KFUPM-Sorter-Windows-Setup.exe">
+      <a class="dl" id="dl" href="https://github.com/kal429/kfupm-sorter-windows-mac/releases/latest/download/Blackboard-Sorter-Windows-Setup.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
         <span id="dlLabel">تنزيل لـ Windows</span>
       </a>
-      <p class="dl-meta"><span id="dlVersion"></span><code id="dlFile">KFUPM-Sorter-Windows-Setup.exe</code></p>
+      <p class="dl-meta"><span id="dlVersion"></span><code id="dlFile">Blackboard-Sorter-Windows-Setup.exe</code></p>
 
       <div class="choose" id="choose" aria-label="Other systems">
         <button type="button" data-os="win">Windows 10 / 11</button>
@@ -294,15 +294,15 @@ footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify
       </div>
 
       <ol class="steps" id="steps-win">
-        <li><div data-i18n="w1">شغّل الملف <b>KFUPM-Sorter-Windows-Setup.exe</b> بعد اكتمال التنزيل.</div></li>
+        <li><div data-i18n="w1">شغّل الملف <b>Blackboard-Sorter-Windows-Setup.exe</b> بعد اكتمال التنزيل.</div></li>
         <li><div data-i18n="w2">إذا ظهرت رسالة «Windows protected your PC» فاضغط <b>More info</b> ثم <b>Run anyway</b>. تظهر هذه الرسالة لأن البرنامج مجاني وغير موقَّع رقميًا.</div></li>
         <li><div data-i18n="w3">افتح البرنامج واختر مقرراتك، وبذلك يكتمل الإعداد. يرتّب البرنامج التنزيلات كل دقيقة، ويعمل تلقائيًا عند تسجيل الدخول.</div></li>
       </ol>
 
       <ol class="steps" id="steps-mac" hidden>
-        <li><div data-i18n="m1">افتح ملف <b>.dmg</b> واسحب <b>KFUPM Sorter Desktop</b> إلى مجلد <b>Applications</b>.</div></li>
+        <li><div data-i18n="m1">افتح ملف <b>.dmg</b> واسحب <b>Blackboard Sorter</b> إلى مجلد <b>Applications</b>.</div></li>
         <li><div><span data-i18n="m2">افتح تطبيق <b>Terminal</b> (اضغط Cmd + Space واكتب Terminal)، ثم الصق هذا السطر واضغط Return:</span>
-          <div class="cmd"><code id="cmdText">xattr -cr "/Applications/KFUPM Sorter Desktop.app"</code><button class="copy" id="copyCmd" type="button" data-i18n="copy">نسخ</button></div>
+          <div class="cmd"><code id="cmdText">xattr -cr "/Applications/Blackboard Sorter.app"</code><button class="copy" id="copyCmd" type="button" data-i18n="copy">نسخ</button></div>
           <p class="note" data-i18n="m2note">من دون هذا الأمر يعرض macOS رسالة بأن التطبيق لا يمكن فتحه، لأنه غير موثَّق من Apple. يزيل الأمر علامة «منزَّل من الإنترنت» عن هذا التطبيق فقط، ويلزم تنفيذه مرة أخرى بعد كل تحديث.</p></div></li>
         <li><div data-i18n="m3">افتح التطبيق، واختر <b>Allow</b> عندما يطلب الإذن باستخدام مجلد التنزيلات.</div></li>
         <li><div data-i18n="m4">لا تعرف نوع جهازك؟ من قائمة Apple اختر <b>About This Mac</b>. إذا ظهر «Chip: Apple M…» فجهازك بمعالج M1 أو أحدث، وإذا ظهر «Processor: Intel» فهو بمعالج Intel.</div></li>
@@ -348,9 +348,9 @@ footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify
 (function () {
   var BASE = "https://github.com/kal429/kfupm-sorter-windows-mac/releases/latest/download/";
   var FILES = {
-    "win": "KFUPM-Sorter-Windows-Setup.exe",
-    "mac-arm": "KFUPM-Sorter-macOS-AppleSilicon.dmg",
-    "mac-intel": "KFUPM-Sorter-macOS-Intel.dmg"
+    "win": "Blackboard-Sorter-Windows-Setup.exe",
+    "mac-arm": "Blackboard-Sorter-macOS-AppleSilicon.dmg",
+    "mac-intel": "Blackboard-Sorter-macOS-Intel.dmg"
   };
 
   var T = {
@@ -369,10 +369,10 @@ footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify
       mobile: "This is a desktop app. Open this page on a Windows PC or a Mac to download it.",
       macArm: "Mac (M1 or newer)", macIntel: "Mac (Intel)",
       installH: "Install", installSub: "Takes a minute. No admin rights, no Java to install.",
-      w1: "Run <b>KFUPM-Sorter-Windows-Setup.exe</b> when the download finishes.",
+      w1: "Run <b>Blackboard-Sorter-Windows-Setup.exe</b> when the download finishes.",
       w2: "If you see “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. It shows because the app is free and not code-signed.",
       w3: "Open the app and pick your courses. It sorts your Downloads every minute and starts when you sign in.",
-      m1: "Open the <b>.dmg</b> and drag <b>KFUPM Sorter Desktop</b> into <b>Applications</b>.",
+      m1: "Open the <b>.dmg</b> and drag <b>Blackboard Sorter</b> into <b>Applications</b>.",
       m2: "Open <b>Terminal</b> (press Cmd + Space and type Terminal), paste this line and press Return:",
       m2note: "Without it, macOS says the app can’t be opened, because it isn’t notarized by Apple. The command only removes the “downloaded from the internet” mark from this one app. Run it again after each update.",
       m3: "Open the app and choose <b>Allow</b> when it asks to use your Downloads folder.",
@@ -387,7 +387,7 @@ footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify
       f3h: "Never deletes anything", f3p: "It only moves files, never overwrites, and waits until a download finishes. Every move is logged.",
       f4h: "Respects your own moves", f4p: "Put a file back in Downloads and it stays there. It also tells you when a new version is out.",
       supH: "Support the project",
-      supP: "KFUPM Sorter is free and always will be. If it saves you time, you can support it with STC Bank (STC Pay) on this number, or scan the code with the STC Bank app.",
+      supP: "Blackboard Sorter is free and always will be. If it saves you time, you can support it with STC Bank (STC Pay) on this number, or scan the code with the STC Bank app.",
       foot: "An independent student project, not affiliated with King Fahd University of Petroleum and Minerals. MIT License.",
       source: "Source code on GitHub"
     }
@@ -451,7 +451,7 @@ footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; justify
     var name = SHOTS[shot], file = "shots/" + lang + "-" + name + ".png";
     var img = document.getElementById("shotImg");
     if (img.getAttribute("src") !== file) img.src = file;
-    img.alt = "KFUPM Sorter, " + ALT[lang][name];
+    img.alt = "Blackboard Sorter, " + ALT[lang][name];
     document.getElementById("shotLink").href = file;
     document.getElementById("shotCap").textContent = CAPS[lang][name];
     document.getElementById("shotCount").textContent = (shot + 1) + " / " + SHOTS.length;

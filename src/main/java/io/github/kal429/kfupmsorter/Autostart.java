@@ -20,14 +20,22 @@ public final class Autostart {
 
     static final String MAC_LABEL = "io.github.kal429.kfupmsorter";
 
+    private static String ownExecutable() {
+        Optional<String> self = ProcessHandle.current().info().command();
+        return self.orElse("");
+    }
+
+    /** True for "java -jar ..." (development), false for the installed app. */
+    private static boolean isPlainJava(String exe) {
+        String low = exe.toLowerCase();
+        return low.endsWith("java") || low.endsWith("java.exe") || low.endsWith("javaw.exe") || exe.isEmpty();
+    }
+
     /** The command that starts this program again with --background. */
     public static List<String> backgroundCommand() {
         List<String> cmd = new ArrayList<>();
-        Optional<String> self = ProcessHandle.current().info().command();
-        String exe = self.orElse("");
-        String low = exe.toLowerCase();
-        boolean plainJava = low.endsWith("java") || low.endsWith("java.exe") || low.endsWith("javaw.exe") || exe.isEmpty();
-        if (plainJava) {
+        String exe = ownExecutable();
+        if (isPlainJava(exe)) {
             // started as "java -jar ..." (development): run the same class path again
             String javaBin = Paths.get(System.getProperty("java.home"), "bin",
                     AppDirs.OS_TYPE == AppDirs.OS.WINDOWS ? "javaw.exe" : "java").toString();
@@ -41,17 +49,19 @@ public final class Autostart {
             cmd.add(System.getProperty("java.class.path"));
             cmd.add(Main.class.getName());
         } else {
-            cmd.add(exe);   // the app's own launcher (KFUPM Sorter Desktop.exe / .app/Contents/MacOS/...)
+            cmd.add(exe);   // the app's own launcher (Blackboard Sorter.exe / .app/Contents/MacOS/...)
         }
         cmd.add("--background");
         return cmd;
     }
 
-    static Path windowsStartupFile() {
+    static Path windowsStartupFile() { return windowsStartupFile(AppDirs.APP_NAME); }
+
+    private static Path windowsStartupFile(String name) {
         String appData = System.getenv("APPDATA");
         Path base = appData != null ? Paths.get(appData) : AppDirs.home().resolve("AppData").resolve("Roaming");
         return base.resolve("Microsoft").resolve("Windows").resolve("Start Menu").resolve("Programs")
-                   .resolve("Startup").resolve(AppDirs.APP_NAME + ".vbs");
+                   .resolve("Startup").resolve(name + ".vbs");
     }
 
     static Path macAgentFile() {
@@ -59,7 +69,7 @@ public final class Autostart {
     }
 
     static Path linuxAutostartFile() {
-        return AppDirs.home().resolve(".config").resolve("autostart").resolve("kfupm-sorter-desktop.desktop");
+        return AppDirs.home().resolve(".config").resolve("autostart").resolve("blackboard-sorter.desktop");
     }
 
     private static Path file() {
@@ -89,7 +99,7 @@ public final class Autostart {
                     if (line.length() > 0) line.append(' ');
                     line.append(part.startsWith("--") ? part : "\"\"" + part + "\"\"");
                 }
-                content = "' Starts KFUPM Sorter Desktop in the background when you sign in.\r\n"
+                content = "' Starts Blackboard Sorter in the background when you sign in.\r\n"
                         + "CreateObject(\"WScript.Shell\").Run \"" + line + "\", 0, False\r\n";
                 break;
             }
@@ -118,6 +128,33 @@ public final class Autostart {
 
     public static void disable() throws IOException {
         Files.deleteIfExists(file());
+    }
+
+    /**
+     * The app was renamed after version 1.2.0, so the sign-in entry of an older version starts a program
+     * that is no longer there. Replaces it with one for this app, or removes it if automatic sorting is off.
+     */
+    public static void replaceOldEntry() {
+        if (System.getProperty("kfupmsorter.data") != null || isPlainJava(ownExecutable())) return;   // tests, development
+        try {
+            Path old;
+            switch (AppDirs.OS_TYPE) {
+                case WINDOWS: old = windowsStartupFile(AppDirs.OLD_APP_NAME); break;
+                case MAC:     old = macAgentFile(); break;   // same file name, but it points to the old .app
+                default:      old = linuxAutostartFile().resolveSibling("kfupm-sorter-desktop.desktop");
+            }
+            if (!startsOldApp(old)) return;
+            if (Prefs.load().auto) enable();
+            else disable();
+            if (!old.equals(file())) Files.deleteIfExists(old);
+        } catch (Exception e) {
+            SortLog.note("Could not update the sign-in entry: " + e);
+        }
+    }
+
+    /** True when this sign-in entry was written by a version with the old name. */
+    static boolean startsOldApp(Path entry) throws IOException {
+        return Files.exists(entry) && Files.readString(entry, StandardCharsets.UTF_8).contains(AppDirs.OLD_APP_NAME);
     }
 
     /** Starts the background sorter right now (it keeps running after the window closes). */

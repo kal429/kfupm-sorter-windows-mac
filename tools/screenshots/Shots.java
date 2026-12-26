@@ -131,7 +131,7 @@ public final class Shots {
         String face = fontFace();
         g.setColor(Color.WHITE);
         g.setFont(new Font(face, Font.BOLD, 50));
-        g.drawString("KFUPM Sorter", 60, 120);
+        g.drawString("Blackboard Sorter", 60, 120);
         g.setFont(new Font(face, Font.BOLD, 36));
         String[] lines = {"Sorts your Downloads", "by KFUPM course,", "automatically."};
         for (int i = 0; i < lines.length; i++) g.drawString(lines[i], 60, 235 + i * 50);

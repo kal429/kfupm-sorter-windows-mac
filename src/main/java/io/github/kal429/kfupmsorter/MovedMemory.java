@@ -86,7 +86,7 @@ public final class MovedMemory {
             Path f = file();
             Path tmp = f.resolveSibling("moved.json.tmp");
             Map<String, Object> root = new java.util.LinkedHashMap<>();
-            root.put("about", "Files KFUPM Sorter has moved. If you move one back, it stays where you put it.");
+            root.put("about", "Files Blackboard Sorter has moved. If you move one back, it stays where you put it.");
             List<Object> list = new ArrayList<>(keys);
             root.put("files", list);
             Files.writeString(tmp, Json.write(root), StandardCharsets.UTF_8);
